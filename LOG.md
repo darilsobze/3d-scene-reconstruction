@@ -4,6 +4,42 @@ Newest entries at the top. Each entry records **what was done**, **how it was do
 
 ---
 
+## 2026-12-29 (2): Figures run added, repo pushed to GitHub
+
+**What was done**
+- New script `vggt/scripts/make_figures.py`. It loads the model once and makes **8 figures**, plus the `.ply` files and `figures_report.json`:
+  | File | Content | Paper equivalent |
+  |---|---|---|
+  | `fig01_inputs.png` | input images | – |
+  | `fig02_reconstruction.png` | colored point cloud and red camera frustums, from 3 viewpoints | Fig. 1 / 4 |
+  | `fig03_orbit.gif` | 360° orbit around the reconstruction | interactive demo |
+  | `fig04_depth_confidence.png` | RGB, depth and confidence for each frame | – (outputs of the depth head) |
+  | `fig05_head_vs_depthcam.png` | point-map head vs. depth + camera, with a heat map of where they disagree | Sec. 4.3 / Table 3 finding |
+  | `fig06_confidence_filter.png` | the same cloud keeping 100% / 50% / 20% of the most confident points | uncertainty loss, Sec. 3.4 |
+  | `fig07_single_view.png` | 3D from a single image | Fig. 3 / 7 |
+  | `fig08_tracks.png` | query points followed across frames by the tracking head | Fig. 5 (top) |
+- The notebook's Phase 1 now runs the figures script and shows every figure inline. `first_inference.py` stays as a
+  lighter alternative.
+- Repo connected and pushed: https://github.com/darilsobze/3d-scene-reconstruction. `REPO_URL` in the notebook is already set.
+
+**How**
+- Each figure runs inside its own try/except, so one broken figure does not cost the others. Errors go to `figures_report.json`.
+- The 3D renders use matplotlib, not Open3D, because Open3D's off-screen rendering is unreliable on Colab. The view is
+  converted from OpenCV axes (x right, y down, z forward) to plot axes (x, z, −y) so "up" is up.
+- Tracking queries: 48 grid points on frame 0, taken from the most confident half of the depth confidence map.
+  A point is drawn in a frame when visibility > 0.5.
+- **Tested locally on a fake scene** (a wall and floor seen by 6 cameras): figures 1–6 and 8 render correctly, and the camera
+  frustums sit in the right place. Fig. 7 was not tested locally because my test stub was broken; it uses the same drawing code.
+  **The real VGGT calls are still untested until the first Colab run**, in particular the tracking API
+  (`model(images, query_points=...)` returning `track` and `vis`).
+
+**What is left**
+- [ ] **You:** Colab secret `GH_TOKEN` → open the notebook from GitHub → A100 → *Run all*.
+- [ ] **Me:** analyze the figures and Table 9 when they come back; fix anything that failed.
+- [ ] Next: Phase 3 (ETH3D, Table 3).
+
+---
+
 ## 2026-12-29: VGGT Phases 0–2 ready to run on Colab (code written, not yet executed)
 
 **What was done**
