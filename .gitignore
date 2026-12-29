@@ -1,0 +1,19 @@
+# IDE
+.idea/
+.vscode/
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# Large / generated (keep on Google Drive, not in git)
+*.pdf
+data/
+ckpt/
+*.ply
+*.pt
+*.pth
+*.safetensors
+*.npz
+# Secrets
+.env

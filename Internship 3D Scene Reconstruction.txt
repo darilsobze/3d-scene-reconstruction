@@ -1,0 +1,42 @@
+Internship: 3D Scene Reconstruction
+
+Internship - 3D Scene Reconstruction
+Munich, Bavaria-Bayern, Germany
+Students
+
+
+Lebenslauf senden
+Summary
+Posted:
+Nov 26, 2026
+Weekly Hours:
+40
+Role Number:
+200696618-1731
+At Apple, we push the boundary of what is possible to improve the lives of our customers. 
+We are part of the ARKit team within VPG. Our team has a successful track record of delivering realtime 3D Scene Understanding algorithms on both iOS and visionOS platforms. In addition to that, we are in charge of the algorithmic pipeline that is used to generate training and benchmarking data that is essential for development of several core ARKit features. 
+
+You will join a team of computer vision and machine learning researchers/engineers to discover and build solutions that will shape the future of spatial-computing. You will have the rare and rewarding opportunity to contribute to upcoming products that will delight and inspire millions of Apple’s customers every single day.
+Description
+You will be working in a dynamic and creative team charged with exploring a rapidly evolving domain. We are highly cross-functional and work together with many other teams on developing innovative computer vision and machine learning systems. 
+
+As an Intern in our team, you will utilize your knowledge and experience to help investigate and prototype novel algorithmic ideas. In particular, you will be responsible for designing, developing, implementing, evaluating, and improving innovative computer vision, 3D geometry and machine learning algorithms focused on 3D scene reconstruction based on the latest advancements in the fields. 
+Minimum Qualifications
+Enrolled in Master’s Degree or PhD in Computer Science or equivalent
+At the end of the internship, you must return to university to continue your education, or the internship must be the last requirement for you to graduate.
+Strong understanding of modern machine learning techniques (e.g., generative, feed-forward, and foundational models; video understanding; and world-models).
+Fluency in Python and Machine Learning frameworks (e.g. PyTorch).
+Good problem-solving and analytical thinking abilities.
+Excellent communication and teamwork skills.
+High motivation to work in a dynamic and cross-functional environment.
+Preferred Qualifications
+Excellent skills applying ML models to Computer Vision problems.
+Excellent 2D and 3D computer vision skills.
+Hands-on experience with 3D scene reconstruction methods or 3D generative models.
+Availability for 6 months minimum.
+Publication record at top conferences such as CVPR, ICCV, ECCV, NeurIPS, ICLR, or SIGGRAPH.
+At Apple, we're not all the same. And that's our greatest strength. We draw on the differences in who we are, what we've experienced, and how we think. Because to create products that serve everyone, we believe in including everyone. Therefore, we are committed to treating all applicants fairly and equally. We will work with applicants to make any reasonable accommodations.
+
+At Apple, we believe accessibility is a fundamental human right. You’ll find that idea reflected in everything here — in our culture, our benefits and our digital tools. By welcoming as many perspectives as possible, we help you build a career where you feel like you belong.
+
+Learn about accessibility in Apple’s workplace
