@@ -4,6 +4,40 @@ Newest entries at the top. Each entry records **what was done**, **how it was do
 
 ---
 
+## 2026-12-29 (4): Phase 3 (ETH3D, Table 3) ready to run
+
+**What was done**
+- `vggt/scripts/geom.py`: shared geometry and metrics, reused later for ARKitScenes. It contains the COLMAP quaternion → R conversion,
+  unprojection, **Umeyama Sim(3) alignment**, and **accuracy / completeness / overall** (Chamfer, computed with a KD-tree).
+- `vggt/scripts/eval_eth3d.py`: the Table 3 evaluation.
+  - For each scene and seed: 10 random frames → VGGT → both branches (point-map head and depth + camera) → align each to
+    the laser ground truth with Umeyama → metrics in meters.
+  - Outputs: `eth3d_per_scene.csv` (saved after every scene), `eth3d_summary.csv` (mean ± std over seeds, next to the paper's values),
+    `eth3d_per_scene.png` (bar chart with the paper's means as dashed lines), and an **error map for each scene and branch**
+    (`figures/`: the prediction colored by its distance to the nearest ground-truth point).
+- New notebook `vggt/notebooks/02_phase3_eth3d_table3.ipynb`. Steps: setup → download the 2 ETH3D archives (once, cached on Drive)
+  → extract to `/content` → **smoke test (1 scene, 1 seed)** → full run (all scenes × 3 seeds) → show results → push.
+- `tools/build_notebooks.py`: **every notebook is now generated from shared setup cells**, so a fix applies to all notebooks.
+  The save cell now runs `git pull --rebase` before pushing, so a push no longer fails if I pushed code while Colab was running.
+
+**How (decisions where the paper is silent)**
+- All 13 training scenes, **3 seeds** of 10 frames, all valid pixels (no confidence filtering), and one Sim(3) alignment per scene and seed.
+- Ground truth = laser-scan depth maps unprojected with the undistorted COLMAP calibration, sampled at the network's pixel grid
+  (nearest neighbor). Invalid = non-finite or ≤ 0.
+- **Automatic data check before evaluating:** for each scene, project the SfM points (`points3D.txt`) into 3 images and compare
+  them with the ground-truth depth, under two hypotheses: **z-depth** and **ray distance**. The better fit is used; the result is
+  flagged `SUSPICIOUS` if neither fits within 2%. This protects against a wrong assumption about the ETH3D file format.
+- **Tested locally on a synthetic scene in ETH3D format:** the check found the right convention in both cases (errors of 0.01% and 0.02%),
+  Umeyama recovered the hidden scale exactly (2.703), and the metrics came out at the level of the noise added.
+  **Not yet tested on the real ETH3D files**, which is what the smoke test cell is for.
+
+**What is left**
+- [ ] **You:** run `02_phase3_eth3d_table3.ipynb` on Colab. Check that the smoke test shows `status: ok` in the depth check line.
+      The archives take several GB on Drive; the download time depends on the eth3d.net server.
+- [ ] **Me:** analyze Table 3 (the paper reports 0.709 for the point head and 0.677 for depth + camera), and add it to `RESULTS.md`.
+
+---
+
 ## 2026-12-29 (3): First results analyzed (Colab run on an L4)
 
 **What was done**
