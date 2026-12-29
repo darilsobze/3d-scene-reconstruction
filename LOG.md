@@ -30,6 +30,10 @@ Newest entries at the top. Each entry records **what was done**, **how it was do
 - Timing uses 1 warm-up run plus the mean of 3 runs, with `cuda.synchronize()`.
 - Tested locally without a GPU: all scripts compile; the PLY writer and the plot script were checked on fake data.
   **The GPU code (VGGT calls) has not been run yet.** It follows the public VGGT API and must be confirmed on Colab.
+- Side result from that check: fitting the **paper's own** Table 9 for N ≥ 10 frames gives **time ∝ N^1.39** and
+  **memory ∝ N^0.81**. Runtime grows faster than linearly because of global attention; memory stays roughly linear because
+  FlashAttention never stores the N²-sized attention matrix. These are the reference exponents our run should match.
+- First commit: `9d1e628`, on branch `main`, local only for now.
 
 **What is left**
 - [ ] **You:** create an empty GitHub repo (`3d-scene-reconstruction`, private is fine) and send me the URL, so I can add the remote and push.
