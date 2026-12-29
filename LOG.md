@@ -4,6 +4,43 @@ Newest entries at the top. Each entry records **what was done**, **how it was do
 
 ---
 
+## 2026-12-29 (3): First results analyzed (Colab run on an L4)
+
+**What was done**
+- The Colab run succeeded: **8 of 8 figures** and **Table 9 up to 200 frames, with no out-of-memory error** on a 24 GB L4.
+- Pulled the results and wrote **`vggt/results/RESULTS.md`**, a paper-style results page with all figures, the tables and the analysis.
+- Shrank the camera frustums in the figures (0.15 → 0.07 × median depth). They were too large in fig02 and fig05.
+
+**Key findings**
+1. **Runtime scaling reproduced.** The exponent is N^1.45 for ours vs. N^1.39 in the paper. In absolute time we are 7–8× slower,
+   which matches the gap in compute between an H100 and an L4.
+2. **On an L4, global attention dominates from about 57 frames** (vs. about 117 on the paper's H100 with FA3). This is the
+   efficiency argument for a streaming or sparse-attention gap.
+3. **Memory is about 3× lower than the paper**: 61 MB vs. 195 MB per frame. I found the cause in the code: a VGGT commit on
+   2026-05-16 ("cache") stores only the 4 layers the DPT head uses instead of all 24, which saves about 73 MB per frame
+   (~15 of the 26.6 GB gap at 200 frames). The remainder is unexplained and not verified.
+   The 1-frame memory (1.88 GB) equals the bf16 weight size, so the paper also used bf16 weights.
+4. **Qualitative results match the paper:**
+   - the cameras form a plausible 360° ring around the object;
+   - confidence is low on the far background and on thin structures;
+   - the point-map head and depth + camera agree to a median of 0.4% of the scene size, with disagreement only in the background;
+   - single-view and tracking figures look like paper Fig. 3/7 and Fig. 5.
+5. **An observation to follow up:** after filtering to the 50% most confident points, the point-map head *drops the bulldozer*
+   while depth + camera keeps it. Phase 3 (ETH3D with ground truth) will show whether this matches the paper's result
+   that depth + camera is more accurate.
+
+**How**
+- Read every figure; checked `figures_report.json` (identity first extrinsic, median depth 1.01 in normalized units).
+- Fitted t = aN + bN² for N ≥ 10 to split linear and quadratic cost. Computed the L4/H100 time ratio for each N.
+- Read the aggregator code at commit `a288dd0` (`cached_layer_indices = (4, 11, 17, 23)`) and its GitHub history to explain the memory gap.
+
+**What is left**
+- [ ] **Me:** Phase 3 — ETH3D download notebook plus the Table 3 evaluation script (Umeyama alignment, accuracy / completeness / Chamfer, head vs. depth + camera).
+- [ ] **You:** one Colab run for Phase 3 once it is ready.
+- [ ] Optional: re-run the figures on your own room photos (`MyDrive/3dsr/data/my_room/`). This tests VGGT on data it has never seen.
+
+---
+
 ## 2026-12-29 (2): Figures run added, repo pushed to GitHub
 
 **What was done**

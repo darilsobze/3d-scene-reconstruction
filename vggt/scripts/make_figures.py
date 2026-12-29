@@ -123,7 +123,7 @@ def scene_cloud(r, keep_ratio=0.5, n=60000, source="dc"):
 
 
 def frustum_size(r):
-    return 0.15 * float(np.median(r["depth"]))
+    return 0.07 * float(np.median(r["depth"]))
 
 
 # ----------------------------------------------------------------------------------------- figures
