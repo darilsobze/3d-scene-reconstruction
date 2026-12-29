@@ -1,0 +1,32 @@
+{
+  "args": {
+    "out": "/content/repo/vggt/results/phase2_table9",
+    "frames": [
+      1,
+      2,
+      4,
+      8,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "height": 336,
+    "width": 518,
+    "repeats": 3,
+    "fp32_weights": false
+  },
+  "dtype": "torch.bfloat16",
+  "aggregator_params": 909112320,
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu": "NVIDIA L4",
+    "gpu_mem_gb": 23.7,
+    "compute_capability": "8.9",
+    "bf16_supported": true,
+    "vggt_commit": "a288dd0"
+  }
+}
